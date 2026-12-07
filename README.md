@@ -51,4 +51,4 @@ Light (sand) is the default. Set `data-theme="dark"` on `<html>` or on any secti
 
 ## Licence
 
-Fonts: SIL Open Font License 1.1, see `fonts/OFL.txt`. No licence has been chosen yet for the rest of this repo. Add one before publishing.
+Fonts: SIL Open Font License 1.1, see `fonts/OFL.txt`. The rest of this repo: MIT, see `LICENSE`.

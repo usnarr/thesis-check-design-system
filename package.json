@@ -2,6 +2,7 @@
   "name": "thesis-check-design-system",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Tokens, fonts and React components for ThesisCheck.",
   "type": "module",
   "sideEffects": ["**/*.css"],
