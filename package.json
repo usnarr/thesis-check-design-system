@@ -1,0 +1,44 @@
+{
+  "name": "thesis-check-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tokens, fonts and React components for ThesisCheck.",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens/tokens.css",
+    "./styles.css": "./dist/styles.css",
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "tokens", "fonts", "docs"],
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:lib": "tsup",
+    "build:styles": "node scripts/build-styles.mjs",
+    "build": "npm run build:tokens && npm run build:lib && npm run build:styles",
+    "typecheck": "tsc --noEmit",
+    "examples": "vite examples",
+    "build:examples": "vite build examples"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}
