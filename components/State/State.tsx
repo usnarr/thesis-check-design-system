@@ -3,7 +3,7 @@ import { Button } from '../Button/Button';
 import { Icon, type IconProps } from '../Icon/Icon';
 
 export interface StateProps {
-  kind?: 'empty' | 'error';
+  kind?: 'empty' | 'error' | 'loading';
   title: string;
   body?: string;
   icon?: IconProps['name'];
@@ -16,10 +16,11 @@ export interface StateProps {
 
 export function State({ kind, title, body, icon, action, onAction, secondary, onSecondary, className }: StateProps) {
   const err = kind === 'error';
+  const loading = kind === 'loading';
   return (
-    <div className={cx('tc', 'tc-state', err && 'is-error', className)} role={err ? 'alert' : 'status'}>
+    <div className={cx('tc', 'tc-state', err && 'is-error', loading && 'is-loading', className)} role={err ? 'alert' : 'status'} aria-busy={loading || undefined}>
       <span className="tc-state-ico">
-        <Icon name={icon ?? (err ? 'alert' : 'search')} size={20} />
+        <Icon name={icon ?? (err ? 'alert' : loading ? 'running' : 'search')} size={20} />
       </span>
       <p className="tc-state-title">{title}</p>
       {body && <p className="tc-state-body">{body}</p>}

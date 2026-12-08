@@ -60,7 +60,7 @@ Status colours always come with an icon and a word. They read in greyscale and f
 | Untestable | `status-untestable` #66625A / #9A958C | dashed circle | 5.4 | 6.2 |
 
 - Use status colours on `surface` and `surface-raised` only.
-- Run status (`running`, `done`, `failed`) and judge status (`open`, `resolved`) are not claim statuses. They use `ink` with an icon and a word. A failed run adds the `critical` icon colour.
+- Run and step status (`pending`, `running`, `done`, `failed`, `skipped`), judge question status (`open`, `answered`, `unanswered`, `disputed`, `listed`, `resolved`) and pillar state (`positive`, `mixed`, `negative`, `unknown`) are not claim statuses. They use `ink` with an icon and a word. A failed run, step or judge round adds the `critical` icon colour.
 - A range or a call is not a verdict. `ValuationRange` and `CallBadge` use `ink`, not status colours.
 
 ## Type
@@ -119,4 +119,4 @@ A small set of 16 px line icons drawn in code (`Icon`). The stroke is 1.5 px wit
 - Set `data-theme` on `<html>`. The page follows `prefers-color-scheme` by default, and the user can override it.
 - Wrap touch layouts in `.tc-touch` to raise every control to 44 px.
 - The package does not style `body`. Set the font, colour and background from the tokens in your app.
-- Components: `Button`, `Tag`, `State`, `Sidebar`, `SearchField`, `CheckStatus`, `CallBadge`, `TierTag`, `EvidenceQuote`, `ClaimRow`, `PillarTable`, `MetricTable`, `ValuationRange`, `JudgeReview`, `RunRow`, `CostStat`, `ScoreTrend`. Helper: `Icon`.
+- Components: `Button`, `Tag`, `State`, `Sidebar`, `SearchField`, `DateField`, `TextField`, `TextArea`, `Select`, `SegmentedControl`, `FieldList`, `CheckStatus`, `CallBadge`, `TierTag`, `EvidenceQuote`, `EvidenceLine`, `ClaimRow`, `PillarTable`, `MetricTable`, `ValuationRange`, `JudgeReview`, `StepList`, `Prose`, `RunRow`, `CostStat`, `ScoreTrend`. Helper: `Icon`.

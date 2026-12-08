@@ -47,7 +47,7 @@ Light (sand) is the default. Set `data-theme="dark"` on `<html>` or on any secti
 
 ## Components
 
-`Button`, `Tag`, `State`, `Sidebar`, `SearchField`, `Icon`, `CheckStatus`, `CallBadge`, `TierTag`, `EvidenceQuote`, `ClaimRow`, `PillarTable`, `MetricTable`, `ValuationRange`, `JudgeReview`, `RunRow`, `CostStat`, `ScoreTrend`.
+`Button`, `Tag`, `State`, `Sidebar`, `SearchField`, `DateField`, `TextField`, `TextArea`, `Select`, `SegmentedControl`, `FieldList`, `Icon`, `CheckStatus`, `CallBadge`, `TierTag`, `EvidenceQuote`, `EvidenceLine`, `ClaimRow`, `PillarTable`, `MetricTable`, `ValuationRange`, `JudgeReview`, `StepList`, `Prose`, `RunRow`, `CostStat`, `ScoreTrend`.
 
 ## Licence
 

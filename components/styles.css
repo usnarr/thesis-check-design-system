@@ -32,6 +32,56 @@
 .tc-touch .tc-search { height: var(--control-touch); }
 .tc-touch .tc-search input { font-size: 17px; }
 
+/* ---------- Date field: a search field box with a date input ---------- */
+.tc-date { cursor: text; }
+.tc-date-label { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
+.tc-search.tc-date input { font-family: var(--font-mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tc-touch .tc-search.tc-date input { font-size: 17px; }
+
+/* ---------- Form fields: text field, text area, select, segmented control, field list ---------- */
+.tc-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; }
+.tc-field > legend { padding: 0; margin-bottom: var(--space-1); }
+.tc-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.tc-field-label { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink); }
+.tc-field-req { margin-left: var(--space-2); font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-muted); }
+.tc-field-count { margin-left: var(--space-2); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.tc-field-box { font: inherit; font-size: 14px; line-height: 20px; width: 100%; height: var(--control-md); padding: 0 var(--space-3); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: var(--radius-md); color: var(--ink); }
+.tc-field-box:focus-visible { border-color: var(--accent); outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.tc-field-box.is-number { font-family: var(--font-mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+textarea.tc-field-box { height: auto; min-height: var(--control-md); padding: var(--space-2) var(--space-3); line-height: 21px; resize: vertical; }
+.tc-field-help { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-muted); max-width: 68ch; }
+.tc-field-error { margin: 0; display: flex; align-items: flex-start; gap: var(--space-1); font-size: 12px; line-height: 16px; color: var(--ink); max-width: 68ch; }
+.tc-field-error .tc-ico { color: var(--critical); margin-top: 1px; }
+.tc-select { position: relative; }
+.tc-select select { appearance: none; padding-right: var(--space-8); cursor: pointer; }
+.tc-select-chevron { position: absolute; top: 50%; right: var(--space-2); margin-top: -8px; color: var(--ink-muted); pointer-events: none; }
+/* Native pickers follow the nearest data-theme. The property inherits, so nested themes resolve locally. */
+:root, [data-theme="light"] { --tc-color-scheme: light; }
+[data-theme="dark"] { --tc-color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --tc-color-scheme: dark; }
+}
+.tc-field-box, .tc-date input { color-scheme: var(--tc-color-scheme, normal); }
+
+/* Segmented control: selection uses ink, never the accent */
+.tc-seg { display: inline-flex; align-self: flex-start; gap: 2px; height: var(--control-md); padding: 2px; border-radius: var(--radius-md); background: var(--surface-quiet); }
+.tc-seg-opt { position: relative; display: flex; }
+.tc-seg-opt > span { display: inline-flex; align-items: center; padding: 0 var(--space-3); border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard); }
+.tc-seg-opt > span:hover { background: var(--surface-raised); }
+.tc-seg-opt input:checked + span { background: var(--ink); color: var(--surface); }
+.tc-seg-opt input:focus-visible { outline: 0; }
+.tc-seg-opt input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.tc-touch .tc-seg { height: var(--control-touch); }
+.tc-touch .tc-field-box:not(textarea) { height: var(--control-touch); }
+.tc-touch .tc-field-box, .tc-touch .tc-field-box.is-number { font-size: 17px; }
+
+/* Field list */
+.tc-fieldlist { gap: var(--space-2); }
+.tc-fieldlist-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.tc-fieldlist-item { display: flex; align-items: flex-start; gap: var(--space-2); }
+.tc-fieldlist-input { flex: 1; min-width: 0; }
+.tc-fieldlist-add { align-self: flex-start; }
+
 /* ---------- Tag ---------- */
 .tc-tag { font: inherit; font-size: 12px; line-height: 16px; font-weight: 500; display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); border: 0; background: var(--surface-quiet); color: var(--ink); white-space: nowrap; position: relative; }
 button.tc-tag { cursor: pointer; }
@@ -46,6 +96,7 @@ button.tc-tag::after { content: ""; position: absolute; inset: -2px 0; }
 .tc-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-8) var(--space-4); max-width: 440px; }
 .tc-state-ico { color: var(--ink-muted); margin-bottom: var(--space-1); }
 .tc-state.is-error .tc-state-ico { color: var(--critical); }
+.tc-state.is-loading .tc-state-ico .tc-ico { animation: tc-spin 1.2s linear infinite; }
 .tc-state-title { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
 .tc-state-body { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink-muted); }
 .tc-state-actions { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
@@ -99,11 +150,20 @@ button.tc-tag::after { content: ""; position: absolute; inset: -2px 0; }
 .tc-evidence-quote { margin: 0; font-size: 15px; line-height: 23px; color: var(--ink); max-width: 68ch; }
 .tc-evidence-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
 .tc-evidence-date { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; }
+.tc-evidence-src { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink); }
+
+/* ---------- Evidence line: evidence without a quote ---------- */
+.tc-evline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); min-height: var(--control-lg); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.tc-evline-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
+.tc-evline-value { color: var(--ink); }
 
 /* ---------- Claim row: disclosure ---------- */
 .tc-claim { border-radius: var(--radius-md); transition: background-color var(--dur-highlight) var(--ease-standard); }
 .tc-claim + .tc-claim { box-shadow: 0 -1px 0 var(--line); border-top-left-radius: 0; border-top-right-radius: 0; }
 .tc-claim.is-arrived { background: var(--accent-soft); }
+.tc-claim-top { display: flex; align-items: flex-start; }
+.tc-claim-top > .tc-claim-head { flex: 1; min-width: 0; }
+.tc-claim-actions { flex: none; display: flex; align-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-2) 0 0; }
 .tc-claim-head { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: start; column-gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-2); font: inherit; color: var(--ink); text-align: left; background: none; border: 0; border-radius: var(--radius-md); }
 button.tc-claim-head { cursor: pointer; }
 button.tc-claim-head:hover { background: var(--surface-raised); }
@@ -113,7 +173,7 @@ button.tc-claim-head:hover { background: var(--surface-raised); }
 .tc-claim-meta > span + span::before { content: "\00b7"; margin-right: var(--space-2); }
 .tc-claim-text { font-size: 15px; line-height: 23px; font-weight: 500; max-width: 68ch; }
 .tc-claim-figs { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); color: var(--ink-muted); }
-.tc-claim-why { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.tc-claim-why, .tc-claim-note { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
 .tc-claim-panel { padding: 0 var(--space-3) var(--space-3) calc(var(--space-2) + 16px + var(--space-3)); }
 .tc-claim-panel[hidden] { display: none; }
 
@@ -125,11 +185,16 @@ button.tc-claim-head:hover { background: var(--surface-raised); }
 .tc-pillars tbody th.tc-pillar-name { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); width: 28%; }
 .tc-pillar-status { width: 1%; white-space: nowrap; }
 .tc-pillar-summary { font-size: 14px; line-height: 21px; color: var(--ink); max-width: 68ch; }
+.tc-pillar-state { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.tc-pillar-toggle { font: inherit; color: inherit; display: inline-flex; align-items: flex-start; gap: var(--space-2); padding: 0; border: 0; border-radius: var(--radius-sm); background: none; text-align: left; cursor: pointer; }
+.tc-pillar-toggle .tc-ico { color: var(--ink-muted); margin-top: 2px; }
+.tc-pillars .tc-pillar-panel > td { padding: 0 var(--space-3) var(--space-3) calc(var(--space-3) + 16px + var(--space-2)); box-shadow: none; }
+.tc-pillar-panel[hidden] { display: none; }
 .tc-metrics tbody th.tc-metric-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
 .tc-metric-note { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-muted); }
 .tc-metrics .tc-metric-num { text-align: right; white-space: nowrap; color: var(--ink); }
 .tc-metrics thead .tc-metric-num { color: var(--ink-muted); }
-.tc-metrics td.is-nm { color: var(--ink-muted); }
+.tc-metrics td.is-nm, .tc-metrics td.is-unknown { color: var(--ink-muted); }
 
 /* ---------- Valuation range ---------- */
 .tc-range { display: flex; flex-direction: column; gap: var(--space-2); }
@@ -145,12 +210,18 @@ button.tc-claim-head:hover { background: var(--surface-raised); }
 .tc-range-price-label { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--ink); }
 .tc-range-price-label.is-right { transform: translateX(-100%); }
 .tc-range-values { color: var(--ink-muted); white-space: nowrap; font-size: 12px; line-height: 16px; }
+.tc-range-note { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-muted); }
+.tc-range-row.is-empty > .tc-range-note { grid-column: 2 / -1; }
 
 /* ---------- Judge review ---------- */
 .tc-judge { display: flex; flex-direction: column; gap: var(--space-4); }
 .tc-judge-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
 .tc-judge-title { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
 .tc-judge-state { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink); }
+.tc-judge-marks { display: inline-flex; align-items: center; gap: var(--space-3); }
+.tc-judge-failed .tc-ico { color: var(--critical); }
+.tc-judge-summary { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink); max-width: 68ch; }
+.tc-judge-reason { margin-top: var(--space-1); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
 .tc-judge-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: var(--space-4); margin: 0; }
 .tc-judge-scores dt { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
 .tc-judge-scores dd { margin: 0; }
@@ -179,6 +250,27 @@ button.tc-claim-head:hover { background: var(--surface-raised); }
 .tc-run-running .tc-ico { animation: tc-spin 1.2s linear infinite; }
 @keyframes tc-spin { to { transform: rotate(360deg); } }
 
+/* ---------- Step list: run status words, not claim statuses ---------- */
+.tc-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tc-step { display: grid; grid-template-columns: 104px minmax(0, 1fr) 72px 88px; align-items: center; column-gap: var(--space-4); min-height: var(--control-lg); padding: var(--space-2) var(--space-3); }
+.tc-step + .tc-step { box-shadow: 0 -1px 0 var(--line); }
+.tc-step-status { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.tc-step-label { font-size: 14px; line-height: 20px; color: var(--ink); }
+.tc-step-running .tc-step-label { font-weight: 600; }
+.tc-step-time, .tc-step-cost { text-align: right; white-space: nowrap; color: var(--ink-muted); }
+.tc-step-pending .tc-ico, .tc-step-skipped .tc-ico { color: var(--ink-muted); }
+.tc-step-failed .tc-ico { color: var(--critical); }
+.tc-step-running .tc-ico { color: var(--ink-muted); animation: tc-spin 1.2s linear infinite; }
+
+/* ---------- Prose: a report section ---------- */
+.tc-prose { display: flex; flex-direction: column; gap: var(--space-3); }
+.tc-prose-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.tc-prose-title { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
+.tc-prose-p { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink); max-width: 68ch; }
+.tc-cite { position: relative; font: inherit; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); background: none; border: 0; padding: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.tc-cite::after { content: ""; position: absolute; inset: -4px -2px; }
+.tc-cite:hover { text-decoration: underline; text-underline-offset: 2px; }
+
 /* ---------- Cost stat ---------- */
 .tc-stat { margin: 0; display: flex; flex-direction: column; gap: 2px; min-width: 128px; }
 .tc-stat dt { order: 2; font-size: 12px; line-height: 16px; color: var(--ink-muted); }
@@ -199,7 +291,7 @@ button.tc-claim-head:hover { background: var(--surface-raised); }
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
   .tc-evidence-quote, .tc-claim-text { font-size: 17px; line-height: 25px; }
-  .tc-evidence-meta, .tc-claim-meta, .tc-run-meta { font-size: 13px; line-height: 18px; }
+  .tc-evidence-meta, .tc-claim-meta, .tc-claim-note, .tc-run-meta { font-size: 13px; line-height: 18px; }
   .tc-btn { height: var(--control-touch); font-size: 15px; }
   .tc-src { height: 32px; font-size: 15px; }
   .tc-range-row { grid-template-columns: 1fr; row-gap: var(--space-1); }
@@ -208,6 +300,17 @@ button.tc-claim-head:hover { background: var(--surface-raised); }
   .tc-run { grid-template-columns: 1fr auto; }
   .tc-judge-q { grid-template-columns: 1fr auto; row-gap: var(--space-1); }
   .tc-judge-q-body { grid-column: 1 / -1; }
+  .tc-range-row.is-empty > .tc-range-note { grid-column: auto; }
+  .tc-claim-top { flex-direction: column; align-items: stretch; }
+  .tc-claim-actions { padding: 0 var(--space-3) var(--space-3) calc(var(--space-2) + 16px + var(--space-3)); }
+  .tc-field-box:not(textarea) { height: var(--control-touch); }
+  .tc-field-box, .tc-field-box.is-number, .tc-search.tc-date input { font-size: 17px; }
+  .tc-seg { height: var(--control-touch); }
+  .tc-seg-opt > span { font-size: 15px; }
+  .tc-prose-p { font-size: 17px; line-height: 25px; }
+  .tc-step { grid-template-columns: 104px minmax(0, 1fr); row-gap: var(--space-1); }
+  .tc-step-time, .tc-step-cost { grid-column: 2; text-align: left; }
+  .tc-step-time:empty, .tc-step-cost:empty { display: none; }
 }
 
 /* ---------- Reduced motion ---------- */

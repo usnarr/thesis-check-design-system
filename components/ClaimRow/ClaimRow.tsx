@@ -6,12 +6,17 @@ import { CheckStatus, type CheckStatusValue } from '../CheckStatus/CheckStatus';
 export interface ClaimRowProps {
   type: string;
   text: string;
-  status: CheckStatusValue;
+  /** Without a status, the row shows no `CheckStatus`, for example before the check runs. */
+  status?: CheckStatusValue;
   observed?: string;
   expected?: string;
   testable?: boolean;
   whyNot?: string;
+  /** One line under the text, visible while the row is closed. */
+  note?: string;
   addedBy?: 'user' | 'judge';
+  /** Controls at the right of the head, outside the disclosure button. */
+  actions?: ReactNode;
   /** Evidence. The row opens and closes it. */
   children?: ReactNode;
   className?: string;
@@ -19,7 +24,7 @@ export interface ClaimRowProps {
 
 const ARRIVED_MS = 1600;
 
-export function ClaimRow({ type, text, status, observed, expected, testable = true, whyNot, addedBy, children, className }: ClaimRowProps) {
+export function ClaimRow({ type, text, status, observed, expected, testable = true, whyNot, note, addedBy, actions, children, className }: ClaimRowProps) {
   const [open, setOpen] = useState(false);
   const [arrived, setArrived] = useState(false);
   const previous = useRef(status);
@@ -29,6 +34,7 @@ export function ClaimRow({ type, text, status, observed, expected, testable = tr
   useEffect(() => {
     if (previous.current === status) return;
     previous.current = status;
+    if (status == null) return;
     setArrived(true);
     const timer = setTimeout(() => setArrived(false), ARRIVED_MS);
     return () => clearTimeout(timer);
@@ -50,20 +56,24 @@ export function ClaimRow({ type, text, status, observed, expected, testable = tr
           </span>
         )}
         {!testable && whyNot && <span className="tc-claim-why">Not testable: {whyNot}</span>}
+        {note && <span className="tc-claim-note">{note}</span>}
       </span>
-      <CheckStatus status={status} />
+      {status && <CheckStatus status={status} />}
     </>
   );
 
   return (
     <div className={cx('tc', 'tc-claim', open && 'is-open', arrived && 'is-arrived', className)}>
-      {expandable ? (
-        <button type="button" className="tc-claim-head" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
-          {head}
-        </button>
-      ) : (
-        <div className="tc-claim-head">{head}</div>
-      )}
+      <div className="tc-claim-top">
+        {expandable ? (
+          <button type="button" className="tc-claim-head" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
+            {head}
+          </button>
+        ) : (
+          <div className="tc-claim-head">{head}</div>
+        )}
+        {actions != null && actions !== false && <div className="tc-claim-actions">{actions}</div>}
+      </div>
       {expandable && (
         <div id={panelId} className="tc-claim-panel" hidden={!open}>
           {children}

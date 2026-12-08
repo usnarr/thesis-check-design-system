@@ -25,6 +25,11 @@ const PATHS = {
   list: [['path', { d: 'M5.5 4.5h8M5.5 8h8M5.5 11.5h8' }], ['circle', { cx: 2.7, cy: 4.5, r: 0.7, ...FILL }], ['circle', { cx: 2.7, cy: 8, r: 0.7, ...FILL }], ['circle', { cx: 2.7, cy: 11.5, r: 0.7, ...FILL }]],
   chart: [['path', { d: 'M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5' }]],
   brand: [['circle', { cx: 8, cy: 8, r: 6 }], ['circle', { cx: 8, cy: 8, r: 3 }], ['path', { d: 'M8 8l4-4' }]],
+  plus: [['path', { d: 'M8 3.5v9M3.5 8h9' }]],
+  minus: [['path', { d: 'M3.5 8h9' }]],
+  mixed: [['path', { d: 'M8 2.5v6M5 5.5h6M5 12.5h6' }]],
+  pending: [['circle', { cx: 8, cy: 8, r: 2.5 }]],
+  skip: [['path', { d: 'M3.5 4.5L7 8l-3.5 3.5M8.5 4.5L12 8l-3.5 3.5' }]],
 } satisfies Record<string, Shape[]>;
 
 export type IconName = keyof typeof PATHS;
